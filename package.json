@@ -1,0 +1,74 @@
+{
+  "name": "@d2lang/docusaurus-theme-d2",
+  "version": "0.1.0",
+  "description": "D2 diagram components for Docusaurus: render ```d2 code blocks as SVG in the browser.",
+  "main": "lib/index.js",
+  "types": "src/theme-d2.d.ts",
+  "sideEffects": false,
+  "exports": {
+    "./lib/*": "./lib/*",
+    "./src/*": "./src/*",
+    "./client": {
+      "types": "./lib/client/index.d.ts",
+      "default": "./lib/client/index.js"
+    },
+    ".": {
+      "types": "./src/theme-d2.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "files": [
+    "lib",
+    "src",
+    "!**/__tests__",
+    "!**/.tsbuildinfo*"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d2lang/docusaurus-theme-d2.git"
+  },
+  "homepage": "https://github.com/d2lang/docusaurus-theme-d2#readme",
+  "bugs": {
+    "url": "https://github.com/d2lang/docusaurus-theme-d2/issues"
+  },
+  "keywords": [
+    "docusaurus",
+    "docusaurus-theme",
+    "d2",
+    "d2lang",
+    "diagram"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc --build && node scripts/copy-untyped-files.mjs",
+    "clean": "node -e \"require('node:fs').rmSync('lib',{recursive:true,force:true})\"",
+    "test": "vitest run",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "dependencies": {
+    "@d2lang/d2": "^0.4.0",
+    "@docusaurus/utils-validation": "^3.0.0",
+    "tslib": "^2.6.0"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "^3.0.0",
+    "@docusaurus/theme-classic": "^3.0.0",
+    "@docusaurus/types": "^3.0.0",
+    "@types/react": "^19.0.0",
+    "@types/node": "^22.0.0",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  },
+  "peerDependencies": {
+    "@docusaurus/core": "^3.0.0",
+    "@docusaurus/theme-common": "^3.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "engines": {
+    "node": ">=18.0"
+  }
+}

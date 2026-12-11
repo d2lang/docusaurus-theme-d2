@@ -1,0 +1,17 @@
+/**
+ * Copyright (c) Terrastruct, Inc.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+.container {
+  max-width: 100%;
+  margin-bottom: var(--ifm-leading);
+}
+
+.container > svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

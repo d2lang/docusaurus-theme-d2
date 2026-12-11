@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "${configDir}/lib/.tsbuildinfo-client",
+    "lib": ["DOM", "ESNext"],
+    "moduleResolution": "bundler",
+    "module": "esnext",
+    "target": "esnext",
+    "types": [],
+    "paths": {
+      // Theme components import the client API by package name so that they
+      // keep working once swizzled (ejected) into a site.
+      "@d2lang/docusaurus-theme-d2/client": ["./src/client/index.ts"]
+    }
+  },
+  "include": ["src/client", "src/theme", "src/*.d.ts"],
+  "exclude": ["**/__tests__/**"]
+}
